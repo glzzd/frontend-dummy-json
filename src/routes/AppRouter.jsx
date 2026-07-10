@@ -7,6 +7,7 @@ import ProtectedRoute from './ProtectedRoute'
 import PrivateLayout from '../layouts/PrivateLayout'
 import Dashboard from '../pages/Dashboard'
 import NotFound from '../pages/NotFound'
+import Products from '../pages/Products'
 
 const AppRouter = () => {
   return (
@@ -31,6 +32,7 @@ const AppRouter = () => {
                 </ProtectedRoute>
             }>
                 <Route path='/' element={<Dashboard/>}/>
+                <Route path='/products' element={<Products/>}/>
             </Route>
 
 
