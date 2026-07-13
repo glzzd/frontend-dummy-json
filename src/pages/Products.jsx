@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { getProducts } from "../api/productService";
 import Rating from "../components/ProductPage_Components/Rating";
+import { Link } from "react-router-dom";
 
 const Products = () => {
   const [products, setProducts] = useState([]);
@@ -31,16 +32,21 @@ const Products = () => {
     <div>
       <h1 className="mb-6 text-3xl font-bold">Məhsullar</h1>
       <div className="grid grid-cols-4 gap-6">
+        
         {products.map((product) => (
+          
+          <Link key={product.id} to={`/products/${product.id}`}>
+          
           <div
             key={product.id}
             className="rounded-xl border bg-white p-4 shadow"
-          >
+            >
+            
             <img
               src={product.thumbnail}
               alt={product.title}
               className="h-50 w-full rounded-lg object-cover"
-            />
+              />
             <h2 className="mt-3 font-semibold">{product.title}</h2>
             <div className="mt-3">
               <Rating product={product} />
@@ -56,6 +62,8 @@ const Products = () => {
               </div>
             </div>
           </div>
+              </Link>
+              
         ))}
       </div>
     </div>
