@@ -20,6 +20,11 @@ const menu = [
         title: "Parametrlər",
         path:"/settings",
         icon: Settings
+    },
+    {
+        title: "Retseptlər",
+        path:"/recipes",
+        icon: Dog
     }
 ]
 

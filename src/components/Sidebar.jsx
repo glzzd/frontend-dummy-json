@@ -2,6 +2,7 @@ import React from "react";
 import menu from "../data/menu";
 import SidebarItem from "./SidebarItem";
 
+
 const Sidebar = ({ isOpen }) => {
   return (
     <>
