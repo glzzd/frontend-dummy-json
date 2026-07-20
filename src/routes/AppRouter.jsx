@@ -11,6 +11,9 @@ import Products from "../pages/Products";
 import ProductDetails from "../pages/ProductDetails";
 import Recipes from "../pages/Recipes";
 import RecipeDetails from "../pages/RecipesDetails";
+import Cart from "../pages/Cart";
+import Profile from "../pages/Profile";
+import { Settings } from "lucide-react";
 
 function AppRouter() {
   return (
@@ -40,6 +43,9 @@ function AppRouter() {
           <Route path="/products/:id" element={<ProductDetails />} />
             <Route path="/recipes" element={<Recipes />} />
           <Route path="/recipes/:id" element={<RecipeDetails />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/settings" element={<Settings />} />
         </Route>
 
         {/* Not Found Route */}

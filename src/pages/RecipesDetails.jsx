@@ -2,24 +2,27 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import { Star } from "lucide-react";
+import { getRecipeById } from "../api/receiptService";
 
 const RecipeDetails = () => {
   const { id } = useParams();
   const [recipe, setRecipe] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    getRecipe();
-  }, []);
-
-  const getRecipe = async () => {
+  const fetchRecipeDetails = async () => {
     try {
-      const response = await axios.get(`https://dummyjson.com/recipes/${id}`);
-
-      setRecipe(response.data);
+      const data = await getRecipeById(id);
+      setRecipe(data);
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchRecipeDetails();
+  }, []);
 
   if (!recipe) {
     return <h2 className="text-center mt-10">Yüklənir...</h2>;

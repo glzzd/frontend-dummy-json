@@ -1,23 +1,32 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import RecipeCard from "../components/RecipeCard";
+import { getRecipes } from "../api/receiptService";
 
 const Recipes = () => {
   const [recipes, setRecipes] = useState([]);
+const [loading, setLoading] = useState(true);
+ 
 
-  useEffect(() => {
-    getRecipes();
-  }, []);
-
-  const getRecipes = async () => {
+  const fetchRecipes = async () => {
     try {
-      const response = await axios.get("https://dummyjson.com/recipes");
-      setRecipes(response.data.recipes);
+      const data = await getRecipes({})
+      setRecipes(data.recipes)
+      
+      
     } catch (error) {
       console.log(error);
+      
+      
+    }finally{
+       setLoading(false);
     }
-  };
+  }
 
+
+   useEffect(() => {
+    fetchRecipes();
+  }, []);
   return (
     <div className="p-6">
       <h1 className="text-2xl font-bold mb-6">Recipes</h1>

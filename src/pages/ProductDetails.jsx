@@ -2,6 +2,7 @@ import React, { use, useEffect, useEffectEvent, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getProductById } from "../api/productService";
 import { ArrowLeft, Building2, ShoppingBasket, Star, Tag } from "lucide-react";
+import useCart from "../hooks/useCart";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -10,6 +11,7 @@ const ProductDetails = () => {
   const [loading, setLoading] = useState(true);
   const [selecetImage, setSelectedImage] = useState("");
   const [error, setError] = useState("");
+  const {addToCart} = useCart()
 
   const fetchProduct = async () => {
     try {
@@ -136,7 +138,7 @@ const ProductDetails = () => {
               </div>
 
               <div className="mt-10 flex gap-4">
-                <button className=" flex items-center justify-center gap-3 rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 cursor-pointer">
+                <button className=" flex items-center justify-center gap-3 rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 cursor-pointer" onClick={()=>addToCart(product)}>
                   <ShoppingBasket size={20} /> Səbətə əlavə et
                 </button>
               </div>

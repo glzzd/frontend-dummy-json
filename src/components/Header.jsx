@@ -1,7 +1,11 @@
 import { Bell, Menu, User } from "lucide-react";
 import React from "react";
+import useCart from "../hooks/useCart";
 
 const Header = ({ setIsSidebarOpen }) => {
+  const {getCartCount} = useCart()
+
+  
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b px-6 bg-white">
       <div className="flex items-center gap-4">

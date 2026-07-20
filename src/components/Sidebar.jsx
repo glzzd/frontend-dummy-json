@@ -1,9 +1,11 @@
 import React from "react";
 import menu from "../data/menu";
 import SidebarItem from "./SidebarItem";
+import useCart from "../hooks/useCart";
 
 
 const Sidebar = ({ isOpen }) => {
+  const {getCartCount} = useCart()
   return (
     <>
     {isOpen && (
@@ -30,7 +32,11 @@ const Sidebar = ({ isOpen }) => {
 
       <nav className="space-y-2 p-4 flex flex-col">
         {menu.map((item) => {
-            return <SidebarItem key={item.path} item={item} />;
+            return (
+            
+            <SidebarItem key={item.path} item={item} />
+          
+          );
         })}
       </nav>
     </aside>
