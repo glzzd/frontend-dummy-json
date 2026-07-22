@@ -1,7 +1,14 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
+import useCart from "../hooks/useCart";
+
 
 const SidebarItem = ({ item }) => {
+ 
+  const {getCartCount}=useCart()
+  
+  
+  
   const Icon = item.icon;
 
   return (
@@ -27,6 +34,13 @@ const SidebarItem = ({ item }) => {
           />
 
           <span>{item.title}</span>
+          {item.path === "/cart" && getCartCount() > 0 && (
+            <span className="bg-red-600 text-white rounded-full p-1">
+
+            {getCartCount()}
+            </span>
+          )}
+          
         </>
       )}
     </NavLink>

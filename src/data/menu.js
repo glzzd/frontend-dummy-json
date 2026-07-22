@@ -1,4 +1,4 @@
-import { ChartArea, ChartBarBig, Dog, LayoutDashboard, Package, Phone, Settings, User } from "lucide-react";
+import { Book, ChartArea, ChartBarBig, Dog, LayoutDashboard, Menu, Notebook, Package, Phone, Settings, ShoppingBasket, User } from "lucide-react";
 
 const menu = [
     {
@@ -20,7 +20,17 @@ const menu = [
         title: "Parametrlər",
         path:"/settings",
         icon: Settings
-    }
+    },
+    {
+        title: "Retseptlər",
+        path:"/recipes",
+        icon: Notebook
+    },
+    {
+        title: "Səbətim",
+        path:"/cart",
+        icon: ShoppingBasket
+    },
 ]
 
 export default menu;
